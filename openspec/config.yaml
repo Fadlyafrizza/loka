@@ -1,0 +1,30 @@
+schema: spec-driven
+
+context: |
+  Loka is a five-person university mini-project: a Linux-first Rust desktop app for one-to-one text chat. The team has about 6–7 weeks; most members are beginners, and one member leads technical decisions. The demo should use two laptops across different networks when possible, with a same-laptop local-relay fallback. Windows is a stretch goal after Linux works.
+
+  Repository shape: Cargo workspace with crates/client, crates/relay, and crates/protocol. The client currently has a GPUI Kit dashboard and depends on gpui-kit 0.13.0 and rust-embed 8.14.0. Preserve this UI foundation. Relay and protocol are still placeholders. Always inspect current manifests and source before describing or adding dependencies.
+
+  Product decisions: one-to-one, text-only, invite-code pairing without accounts; both users must be online at the same time; each client stores its own local message history. No server-side message persistence, offline queue, groups, or attachments in the MVP. A public relay may forward traffic but must not receive plaintext messages or client secret keys. The agreed encryption direction is the Noise Protocol via the Rust snow crate; never write custom cryptography. Local history is not encrypted at rest in the MVP. The relay may observe connection metadata.
+
+  Keep specifications and technical notes in English for the mixed-agent team. Preserve existing UI copy unless a task explicitly changes it. Distinguish agreed product behavior from unresolved implementation choices. Keep the MVP small enough for the stated schedule.
+
+rules:
+  proposal:
+    - State MVP scope separately from stretch goals.
+    - Do not present unimplemented components as existing repository behavior.
+  specs:
+    - Use concise WHEN/THEN scenarios and specify observable behavior.
+    - State security and persistence boundaries explicitly.
+  design:
+    - Name affected workspace crates and keep client secrets and decryption in the client.
+    - List unresolved decisions instead of silently filling them in.
+  tasks:
+    - Keep tasks small, name the crate or files to change, and include a concrete completion condition.
+
+operations:
+  apply:
+    guidance:
+      - Read the current source before editing; preserve unrelated work and existing GPUI Kit UI.
+      - Keep relay routing opaque: do not decrypt, log, or persist message bodies on the relay.
+

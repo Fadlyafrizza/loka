@@ -1,0 +1,9 @@
+[package]
+name = "loka-client"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[dependencies]
+gpui-kit = "0.13.0"
+rust-embed = { version = "8.14.0", features = ["include-exclude"] }
